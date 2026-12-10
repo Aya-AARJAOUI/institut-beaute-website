@@ -52,7 +52,7 @@ function App() {
     </header>
     <main>
       <section className="hero" id="accueil">
-        <div className="hero-image" role="img" aria-label="Soin du visage dans une cabine de beauté baignée de lumière" />
+        <div className="hero-image" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-spa.jpg")` }} role="img" aria-label="Soin du visage dans une cabine de beauté baignée de lumière" />
         <div className="hero-wash" />
         <div className="hero-content">
           <p className="eyebrow"><span /> VOTRE MAISON DE BEAUTÉ À {institute.city.toUpperCase()}</p>
