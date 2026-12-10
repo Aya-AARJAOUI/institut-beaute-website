@@ -1,47 +1,36 @@
 # Maison Élya — site vitrine
 
-Site vitrine responsive pour un institut de beauté fictif à Créteil. Le nom, l’adresse, les coordonnées, les horaires et les liens de contact sont des exemples clairement identifiés ; ils se modifient depuis `src/config.ts`.
+Site vitrine responsive, réalisé uniquement en **HTML, CSS et JavaScript natifs** pour un institut de beauté fictif à Créteil. Aucun framework, compilateur ou gestionnaire de paquets n’est nécessaire.
 
-## Stack
+## Fichiers
 
-- React 19 + TypeScript
-- Vite
-- Lucide React pour les icônes
-- CSS responsive avec animations discrètes et prise en compte de `prefers-reduced-motion`
+- `index.html` : contenu et structure des sections.
+- `styles.css` : identité visuelle, mise en page responsive et animations.
+- `script.js` : menu mobile, tarifs interactifs, animations au défilement et formulaire.
+- `config.js` : coordonnées, horaires, liens et informations à remplacer.
+- `images/hero-spa.jpg` : image locale de la bannière d’accueil.
 
-## Installation et lancement
+## Lancer le site en local
 
-Prérequis : Node.js 20 ou supérieur et npm.
-
-```bash
-npm install
-npm run dev
-```
-
-Vite affiche l’adresse locale du site (par défaut `http://localhost:5173`). Pour compiler et tester la version de production :
+Ouvrez `index.html` dans un navigateur, ou lancez un serveur statique depuis le dossier du projet :
 
 ```bash
-npm run build
-npm run preview
+python3 -m http.server 8000
 ```
+
+Puis ouvrez `http://localhost:8000`.
 
 ## Personnalisation avant publication
 
-1. Remplacer les informations fictives dans `src/config.ts` : nom, ville, adresse, téléphone, WhatsApp, e-mail, horaires et réseaux sociaux.
-2. Modifier prestations et prix dans `src/App.tsx` (tableaux `services` et `prices`). Les avis et témoignages sont des exemples à remplacer par des avis réels publiés avec l’accord des clientes.
-3. Remplacer les photographies externes de démonstration par les photos autorisées de l’institut. La photo d’accueil générée pour ce projet est dans `public/images/hero-spa.jpg`.
-4. Compléter les mentions légales et la politique de confidentialité avec les informations juridiques réelles de l’entreprise.
+1. Remplacez les coordonnées fictives dans `config.js` : nom, ville, adresse, téléphone, WhatsApp, e-mail, horaires, carte et réseaux sociaux.
+2. Modifiez les prestations et prix dans le tableau `priceCategories` de `script.js`.
+3. Remplacez les avis d’exemple et les photos externes par des contenus autorisés de l’institut.
+4. Complétez les mentions légales et la politique de confidentialité dans le pied de page.
 
-## Formulaire
+Le formulaire applique la validation du navigateur et ouvre le logiciel de messagerie de la cliente avec un e-mail prérempli (`mailto:`). Pour recevoir les demandes sans dépendre de ce logiciel, il faudra le relier à un service de formulaire ou à une API.
 
-Le formulaire effectue une validation HTML native, puis prépare un e-mail avec les informations saisies via le client de messagerie de la visiteuse (`mailto:`). Pour une réception sans application e-mail, connecter un service d’envoi de formulaires ou une API serveur avant la mise en production. Le lien WhatsApp et le lien téléphonique utilisent les coordonnées centralisées dans `src/config.ts`.
+## Publication sur GitHub Pages
 
-## Déploiement
+Le workflow `.github/workflows/deploy.yml` copie les fichiers statiques dans `dist/` et les déploie automatiquement à chaque mise à jour de `main`. Dans les paramètres du dépôt, choisissez **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
-Le projet peut être déployé sur Vercel, Netlify, GitHub Pages ou tout hébergeur statique compatible Vite. Commande de build : `npm run build`. Dossier à publier : `dist/`.
-
-### GitHub Pages
-
-Le workflow `.github/workflows/deploy.yml` compile l’application avec le chemin de base du dépôt puis publie `dist/` automatiquement à chaque mise à jour de `main`. Dans **Settings → Pages**, sélectionnez **GitHub Actions** comme source de publication (et non `Deploy from a branch`). L’adresse de ce dépôt est `https://aya-aarjaoui.github.io/institut-beaute-website/`. Pour un autre nom de dépôt, adaptez `VITE_BASE_PATH` dans le workflow.
-
-Pour les autres hébergeurs, vérifiez le routage SPA, configurez un nom de domaine et HTTPS, et remplacez les coordonnées fictives avant lancement.
+Site publié : <https://aya-aarjaoui.github.io/institut-beaute-website/>.
