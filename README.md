@@ -38,4 +38,10 @@ Le formulaire effectue une validation HTML native, puis prépare un e-mail avec 
 
 ## Déploiement
 
-Le projet peut être déployé sur Vercel, Netlify, GitHub Pages ou tout hébergeur statique compatible Vite. Commande de build : `npm run build`. Dossier à publier : `dist/`. Vérifier le routage SPA chez l’hébergeur et configurer un nom de domaine, HTTPS et les coordonnées réelles avant lancement.
+Le projet peut être déployé sur Vercel, Netlify, GitHub Pages ou tout hébergeur statique compatible Vite. Commande de build : `npm run build`. Dossier à publier : `dist/`.
+
+### GitHub Pages
+
+Le workflow `.github/workflows/deploy.yml` compile l’application avec le chemin de base du dépôt puis publie `dist/` automatiquement à chaque mise à jour de `main`. Dans **Settings → Pages**, sélectionnez **GitHub Actions** comme source de publication (et non `Deploy from a branch`). L’adresse de ce dépôt est `https://aya-aarjaoui.github.io/institut-beaute-website/`. Pour un autre nom de dépôt, adaptez `VITE_BASE_PATH` dans le workflow.
+
+Pour les autres hébergeurs, vérifiez le routage SPA, configurez un nom de domaine et HTTPS, et remplacez les coordonnées fictives avant lancement.
