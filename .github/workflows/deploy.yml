@@ -18,17 +18,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build for GitHub Pages
-        run: npm run build
-        env:
-          VITE_BASE_PATH: /institut-beaute-website/
+      - name: Prepare static site
+        run: |
+          mkdir -p dist
+          cp index.html styles.css script.js config.js favicon.svg dist/
+          cp -R images dist/images
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
